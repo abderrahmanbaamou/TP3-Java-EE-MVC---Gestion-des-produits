@@ -1,9 +1,6 @@
 
-<%@ page contentType="text/html; charset=UTF-8" %>
+<%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-
-<c:set var="ctx" value="${pageContext.request.contextPath}" />
 
 <!DOCTYPE html>
 <html>
@@ -13,58 +10,80 @@
 </head>
 <body>
 
-<c:choose>
-    <c:when test="${empty produit.id}">
-        <h1>Nouveau produit</h1>
-    </c:when>
-    <c:otherwise>
-        <h1>Modifier le produit</h1>
-    </c:otherwise>
-</c:choose>
+<h1>
+    <c:choose>
+        <c:when test="${not empty produit}">Modifier un produit</c:when>
+        <c:otherwise>Ajouter un produit</c:otherwise>
+    </c:choose>
+</h1>
 
-<form action="${ctx}/produits" method="post">
+<form method="post"
+      action="${pageContext.request.contextPath}/produits">
 
-    <c:if test="${not empty produit.id}">
-        <input type="hidden" name="id" value="${produit.id}">
-    </c:if>
+    <input type="hidden"
+           name="id"
+           value="<c:out value='${not empty produit ? produit.id : id}'/>">
 
-    <label>Nom :</label>
-    <input type="text" name="nom"
-           value="${fn:escapeXml(produit.nom)}">
+    <p>
+        <label>Nom :</label>
 
-    <p style="color:red;">
-        <c:out value="${erreurs.nom}" />
+        <input type="text"
+               name="nom"
+               maxlength="50"
+               value="<c:out value='${not empty produit ? produit.nom : nom}'/>">
+
+        <span style="color:red">
+            <c:out value="${erreurs.nom}"/>
+        </span>
     </p>
 
-    <label>Description :</label>
-    <textarea name="description"><c:out value="${produit.description}" /></textarea>
+    <p>
+        <label>Description :</label>
 
-    <p style="color:red;">
-        <c:out value="${erreurs.description}" />
+        <textarea name="description"
+                  maxlength="255"><c:out value="${not empty produit ? produit.description : description}"/></textarea>
+
+        <span style="color:red">
+            <c:out value="${erreurs.description}"/>
+        </span>
     </p>
 
-    <label>Prix :</label>
-    <input type="text" name="prix"
-           value="${produit.prix}">
+    <p>
+        <label>Prix :</label>
 
-    <p style="color:red;">
-        <c:out value="${erreurs.prix}" />
+        <input type="number"
+               name="prix"
+               step="0.01"
+               min="0.01"
+               value="<c:out value='${not empty produit ? produit.prix : prix}'/>">
+
+        <span style="color:red">
+            <c:out value="${erreurs.prix}"/>
+        </span>
     </p>
 
-    <label>Stock :</label>
-    <input type="text" name="stock"
-           value="${produit.stock}">
+    <p>
+        <label>Stock :</label>
 
-    <p style="color:red;">
-        <c:out value="${erreurs.stock}" />
+        <input type="number"
+               name="stock"
+               min="0"
+               value="<c:out value='${not empty produit ? produit.stock : stock}'/>">
+
+        <span style="color:red">
+            <c:out value="${erreurs.stock}"/>
+        </span>
     </p>
 
     <button type="submit">Enregistrer</button>
 
 </form>
 
-<br>
-<a href="${ctx}/produits">Retour à la liste</a>
+<p>
+    <a href="${pageContext.request.contextPath}/produits">
+        Retour à la liste
+    </a>
+</p>
 
 </body>
 </html>

@@ -1,21 +1,28 @@
 
 package listener;
 
+import dao.ProduitDao;
+import dao.ProduitDaoJdbc;
+import dao.VenteDao;
+import dao.VenteDaoJdbc;
+
+import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.annotation.WebListener;
-import model.ProduitDAO;
 
 @WebListener
 public class AppInitListener implements ServletContextListener {
 
     @Override
-    public void contextInitialized(ServletContextEvent sce) {
+    public void contextInitialized(ServletContextEvent event) {
 
-        ProduitDAO dao = new ProduitDAO();
+        ServletContext context = event.getServletContext();
 
-        sce.getServletContext().setAttribute("produitDAO", dao);
+        ProduitDao produitDao = new ProduitDaoJdbc();
+        VenteDao venteDao = new VenteDaoJdbc();
 
-        System.out.println("ProduitDAO initialise avec succes !");
+        context.setAttribute("produitDao", produitDao);
+        context.setAttribute("venteDao", venteDao);
     }
 }

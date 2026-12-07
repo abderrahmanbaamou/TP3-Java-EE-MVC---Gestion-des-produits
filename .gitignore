@@ -1,0 +1,12 @@
+target/
+build/
+.settings/
+*.class
+*.log
+
+# Fichiers generes
+target/
+
+# Informations sensibles
+src/main/java/db.properties
+src/main/resources/db.properties
